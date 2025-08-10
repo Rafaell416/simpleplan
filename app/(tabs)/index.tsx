@@ -1,21 +1,36 @@
 import { StyleSheet } from 'react-native';
-
-import EditScreenInfo from '@/components/EditScreenInfo';
 import { Text, View } from '@/components/Themed';
+import DayNavigatorHeader from '@/components/home/day-navigator-header';
+import HabitCard from '@/components/home/habit-card';
+
+const habits = [{
+  title: "Workout weights",
+},
+{
+  title: "Read book"
+},
+{
+  title: "Boxing workout"
+}
+]
 
 export default function TabOneScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
+    <View style={styles.flex}>
+      <DayNavigatorHeader />
+      <HabitCard />
+      <HabitCard />
+      <HabitCard />
+      <HabitCard />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  flex: {
     flex: 1,
+  },
+  center: {
     alignItems: 'center',
     justifyContent: 'center',
   },
